@@ -1,0 +1,21 @@
+ETL Report — Proposal 1 (one CSV per metric)
+============================================================
+
+Inputs:
+  - placement.csv            (30 containers)
+  - compose_ms_rpc_map.csv  (32 rpc edges)
+  - cpu_aug12_...graph_1.csv (wide, 15279 rows)
+
+Long-form (before metric split):
+  total rows  = 458370
+  windows     = 291
+  traces      = 15279
+  containers  = 30
+
+Outputs:
+  - placement_clean.csv
+  - rpc_edges_clean.csv
+  - latency.csv       (458370 rows)
+  - cpu_usage.csv     (458370 rows)
+  - memory_usage.csv  (458370 rows)
+  - network_io.csv    (458370 rows)
