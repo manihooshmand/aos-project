@@ -1,6 +1,6 @@
 # Advanced OS Project — Microservices Performance Analysis (In Progress...)
 
-A course project for analyzing and optimizing the microservices benchmark. The repository currently contains the **ETL / data-cleaning pipeline (Step 1)**, with subsequent analysis and optimization steps planned as future work.
+A course project for analyzing and optimizing the microservices benchmark. The repository currently contains the **ETL / data-cleansing pipeline (Step 1)**, with subsequent analysis and optimization steps planned as future work.
 
 ---
 
