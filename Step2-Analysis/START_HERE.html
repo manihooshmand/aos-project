@@ -1,0 +1,46 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>راهنمای شروع تحلیل مرحلهٔ دوم</title><style>
+:root{--ink:#182e43;--teal:#087f8c;--muted:#58697c;--line:#dce5eb;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:#edf3f6;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.95;font-size:15px}
+main{max-width:1180px;margin:32px auto;background:var(--paper);padding:42px 55px;border-radius:14px;box-shadow:0 4px 24px #16344b0a}
+header{padding-bottom:24px;border-bottom:3px solid var(--teal)}h1{font-size:29px;line-height:1.6;margin:8px 0 12px}h2{font-size:22px;margin:38px 0 15px;color:#145c6a}h3{font-size:17px;margin-top:25px}
+p{margin:12px 0}a{color:#086879;text-decoration:underline;text-underline-offset:3px}nav{padding:16px 0;display:flex;gap:10px 24px;flex-wrap:wrap;font-size:13px}
+.eyebrow{color:var(--teal);font-size:13px;font-weight:bold}.sub{color:var(--muted)}.callout{background:#eef7f7;border-right:4px solid var(--teal);padding:16px 20px;margin:20px 0}.caution{background:#fff7e8;border-right-color:#b28423}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}.card{border:1px solid var(--line);padding:15px;border-radius:8px}.card strong{display:block;font:700 27px Arial;color:#0d6875;direction:ltr;text-align:right}.card span{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.65}th,td{padding:10px 12px;border-bottom:1px solid #e6edf1;vertical-align:top;text-align:right}th{background:#eaf2f5;color:#24475b;font-weight:bold;white-space:nowrap}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#f8fafc}td.id{direction:ltr;text-align:left;font-family:Arial,sans-serif;white-space:nowrap}td.number{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ambiguous{color:#99640b;font-weight:bold}
+figure{margin:26px 0 32px}figure img{display:block;max-width:100%;height:auto;margin:auto}figcaption{font-size:13px;color:var(--muted);padding:12px 8px;border-bottom:1px solid var(--line)}code,pre{direction:ltr;unicode-bidi:embed;font-family:Consolas,monospace}code{font-size:.92em;background:#f0f4f7;padding:2px 5px;border-radius:4px}pre{display:block;white-space:pre-wrap;text-align:left;background:#172e43;color:#e6f2f5;border-radius:8px;padding:18px;line-height:1.7;font-size:13px}ol,ul{padding-right:25px}li{margin:8px 0}.small{font-size:13px;color:var(--muted)}.pill{display:inline-block;border:1px solid #d7e6e9;padding:2px 9px;border-radius:6px;font-size:12px;color:#286471}.files td:first-child{min-width:165px}.footer{margin-top:35px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:12px}
+@media(max-width:800px){main{margin:0;padding:25px 18px;border-radius:0}.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:24px}h2{font-size:20px}}
+@media print{body{background:white}main{box-shadow:none;margin:0;padding:15px;max-width:none}nav{display:none}figure,.card{break-inside:avoid}h2{break-after:avoid}a{color:#164a58}}
+</style></head><body><main>
+    <header><div class="eyebrow">شروع کار با خروجی مرحلهٔ دوم</div><h1>راهنمای نوت‌بوک‌ها و گزارش</h1>
+    <p class="sub">برای مطالعه نیازی به نصب Jupyter ندارید؛ گزارش و نسخه‌های HTML را در مرورگر باز کنید.</p></header>
+    <div class="callout"><a href="REPORT_FA.html"><strong>ابتدا گزارش فارسی را باز کنید</strong></a>؛
+    گزارش، روش کار و یافته‌های عددی را توضیح می‌دهد. سپس برای دیدن کد و جزئیات، نوت‌بوک‌ها را به ترتیب زیر بخوانید.</div>
+    <div class="table-wrap"><table class="files"><thead><tr><th>بخش</th><th>محتوا</th><th>فایل قابل اجرا</th><th>مطالعه در مرورگر</th></tr></thead><tbody><tr><td>شناخت داده و ممیزی</td><td>معنای اسلات، اشکال انتساب ETL، واحد زمان، پوشش و تکرار منابع</td><td><a href="01_data_audit.ipynb">نوت‌بوک</a></td><td><a href="outputs/notebook_html/01_data_audit.html">نسخهٔ HTML با خروجی</a></td></tr><tr><td>تحلیل CPU، RAM، شبکه و نودها</td><td>مصرف هر سرویس، روند زمانی، جمع قابل انتساب نودها و موارد فاقد داده</td><td><a href="02_resource_analysis.ipynb">نوت‌بوک</a></td><td><a href="outputs/notebook_html/02_resource_analysis.html">نسخهٔ HTML با خروجی</a></td></tr><tr><td>تحلیل تأخیر RPC و سرویس</td><td>صدک‌ها، توزیع تأخیر، مقایسهٔ گروه‌ها و نمایش spanهای یک trace</td><td><a href="03_latency_analysis.ipynb">نوت‌بوک</a></td><td><a href="outputs/notebook_html/03_latency_analysis.html">نسخهٔ HTML با خروجی</a></td></tr><tr><td>شرایط اجرا و آزمایش بعدی</td><td>ارتباط منابع و تأخیر، محدودیت علّی، طراحی آزمایش مرحلهٔ سوم</td><td><a href="04_conditions_and_next_experiment.ipynb">نوت‌بوک</a></td><td><a href="outputs/notebook_html/04_conditions_and_next_experiment.html">نسخهٔ HTML با خروجی</a></td></tr></tbody></table></div>
+    <p>خروجی‌های جدولی در <a href="outputs/tables/">پوشهٔ جدول‌ها</a>، نمودارها در
+    <a href="outputs/figures/">پوشهٔ نمودارها</a> و خلاصهٔ عددی در <a href="outputs/summary.json">summary.json</a> قرار دارند.
+    نتیجهٔ کنترل مستقل در <a href="outputs/validation.json">validation.json</a> و فهرست اثرانگشت فایل‌های ورودی در
+    <a href="outputs/source_manifest.csv">source_manifest.csv</a> ثبت شده است.</p>
+    <p>هر چهار نوت‌بوک با kernel مستقل از ابتدا اجرا شدند؛ 23 سلول کد و 11 خروجی نمودار PNG بدون خطای ثبت‌شده تولید شد. نسخهٔ Python و کتابخانه‌ها در outputs/notebook_execution.json ثبت شده است.</p>
+    <h2>اجرای دوبارهٔ نوت‌بوک‌ها</h2>
+    <p>پوشه‌های <code>input</code>، <code>script spark</code> و <code>phase2_analysis</code> را کنار هم نگه دارید.
+    از ریشهٔ پروژه یک محیط Python بسازید. فرمان‌های عمومی زیر برای نصب وابستگی‌هاست؛ فقط یک‌بار اجرا می‌شوند.</p>
+    <pre>python -m venv .venv</pre>
+    <p>فعال‌سازی در Windows PowerShell:</p><pre>.\.venv\Scripts\Activate.ps1</pre>
+    <p>فعال‌سازی در Linux:</p><pre>source .venv/bin/activate</pre>
+    <p>سپس نصب و باز کردن Jupyter:</p>
+    <pre>python -m pip install -r phase2_analysis/requirements.txt
+python -m jupyter lab</pre>
+    <p>یکی از چهار فایل ipynb را باز کنید، kernel همان محیط را انتخاب کنید و
+    <strong>Restart Kernel and Run All Cells</strong> را اجرا کنید. هر نوت‌بوک از ابتدا مستقل اجرا می‌شود و مسیر ریشهٔ پروژه را پیدا می‌کند؛
+    اجرای نوت‌بوک اول فایل‌های مشترک جدول و خلاصه را نیز تازه می‌کند. برای مرحلهٔ دوم به نصب Spark نیاز ندارید؛ خروجی آمادهٔ مرحلهٔ اول خوانده می‌شود.</p>
+    <p>برای بازتولید یک‌جای همهٔ خروجی‌ها، اجرای نوت‌بوک‌ها، تطبیق مستقل اعداد و ساخت دوبارهٔ گزارش، از ریشهٔ پروژه اجرا کنید:</p>
+    <pre>python phase2_analysis/reproduce.py</pre>
+    <p>جدول ترکیبی هر سرویس روی هر نود در هر گروه را مستقیماً از
+    <a href="outputs/tables/service_vm_conditions.csv">service_vm_conditions.csv</a> می‌توانید باز کنید.</p>
+    <h2>قبل از استفاده از نتیجه‌ها</h2>
+    <ul><li>نام سرویس و نود با فرض نگاشت ۳۰ ردیف اول RPC به اسلات‌ها بازسازی شده و تأیید تولیدکنندهٔ داده هنوز لازم است.</li>
+    <li>صفر و یک فقط نام گروه‌اند؛ معنی آزمایشی آن‌ها مشخص نیست.</li>
+    <li>مصرف نود فقط از سرویس‌های مشاهده‌شده و قابل انتساب به دست آمده و مصرف کامل میزبان نیست.</li>
+    <li>در این مرحله بهینه‌سازی اجرا نشده است. اعداد قبل و بعد برای مرحلهٔ چهارم باید پس از آزمایش واقعی تولید شوند.</li></ul>
+    <div class="footer">فایل‌های ورودی و خروجی مرحلهٔ اول دست‌نخورده باقی می‌مانند. گزارش HTML نمودارهای جاسازی‌شده دارد و مستقل از پوشهٔ نمودارها قابل مطالعه است.</div>
+    </main></body></html>
