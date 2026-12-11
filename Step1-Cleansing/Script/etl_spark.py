@@ -1,6 +1,18 @@
 """
 ETL script — Proposal 1 (one CSV per metric), implemented with PySpark.
 
+MAPPING CORRECTION (post step-2 audit):
+  The numbered columns in the CPU file are RPC SLOTS, not container ids.
+  Evidence: slots 0,1,2 share identical CPU/RAM (100%), and the first three
+  rows of compose_ms_rpc_map.csv all map to nginx-thrift. Same pattern for
+  compose-post-service (6 slots) and compose-post-redis (6 slots).
+
+  => slot N (a.k.a. container_id in this script) is mapped to the service
+     in row N of compose_ms_rpc_map.csv (the callee). The VM is then looked
+     up by service name from placement.csv.
+  => placement.csv is still joined by container_id for an audit column
+     (service_old), so we can compare old vs new mapping.
+
 Inputs (in /home/z/my-project/upload):
   - placement.csv                     (no header, cols: service, vm; row idx = container_id)
   - compose_ms_rpc_map.csv            (no header, cols: caller_op, callee, notes)
@@ -9,6 +21,7 @@ Inputs (in /home/z/my-project/upload):
 Outputs (in /home/z/my-project/download):
   - placement_clean.csv
   - rpc_edges_clean.csv
+  - mapping_audit.csv   (NEW: old service vs corrected service per slot)
   - latency.csv
   - cpu_usage.csv
   - memory_usage.csv
@@ -123,6 +136,51 @@ shutil.rmtree(f"{OUT}/_rpc_tmp")
 print(f"[rpc_edges_clean.csv] rows={rpc.count()}")
 
 # ---------------------------------------------------------------------------
+# 2b) Build the slot -> service mapping from the RPC map (CORRECTED mapping).
+#     slot N (called container_id elsewhere) = row N of compose_ms_rpc_map.csv
+#     -> service = callee of that row.
+#     Only the first 30 rows are used; rows 30/31 have no slot.
+# ---------------------------------------------------------------------------
+slot_mapping = (
+    rpc.filter(F.col("rpc_id") < N_CONTAINERS)
+    .select(
+        F.col("rpc_id").alias("slot_id"),
+        F.col("callee").alias("service"),       # corrected service name
+        F.col("caller_service").alias("caller_service"),
+        F.col("operation").alias("operation"),
+    )
+)
+
+# ---------------------------------------------------------------------------
+# 2c) mapping_audit.csv — old (placement row N) vs new (rpc row N) service
+# ---------------------------------------------------------------------------
+placement_for_audit = placement.select(
+    F.col("container_id"),
+    F.col("service").alias("service_old"),
+    F.col("vm").alias("vm_old"),
+)
+audit_df = (
+    slot_mapping
+    .join(placement_for_audit, slot_mapping.slot_id == placement_for_audit.container_id, how="left")
+    .select(
+        F.col("slot_id").alias("container_id"),
+        F.col("service_old"),
+        F.col("service").alias("service_new"),
+        F.col("vm_old"),
+        F.col("caller_service"),
+        F.col("operation"),
+    )
+    .orderBy("container_id")
+)
+audit_df.coalesce(1).write.mode("overwrite").option("header", "true").csv(
+    f"{OUT}/_audit_tmp"
+)
+tmp_part = glob.glob(f"{OUT}/_audit_tmp/part-*.csv")[0]
+shutil.move(tmp_part, f"{OUT}/mapping_audit.csv")
+shutil.rmtree(f"{OUT}/_audit_tmp")
+print(f"[mapping_audit.csv] rows={audit_df.count()}")
+
+# ---------------------------------------------------------------------------
 # 3) cpu file (wide) -> long, then split into 4 metric CSVs
 # ---------------------------------------------------------------------------
 cpu_df = (
@@ -186,9 +244,16 @@ long_df = long_df.select(
     F.col("rpc_label"),
 )
 
-# Join with placement to add service + vm
-joined = long_df.join(placement, on="container_id", how="left").orderBy(
-    "window_id", "container_id"
+# Join: corrected service from slot_mapping (rpc_id = slot_id), then vm from
+# placement looked up by service NAME (not by container_id).
+joined = (
+    long_df
+    .join(slot_mapping, long_df.container_id == slot_mapping.slot_id, how="left")
+    .drop("slot_id", "caller_service", "operation")
+    .join(placement.select(F.col("service").alias("service"),
+                            F.col("vm").alias("vm")),
+          on="service", how="left")
+    .orderBy("window_id", "container_id")
 )
 
 # ---------------------------------------------------------------------------
@@ -280,10 +345,14 @@ with open(f"{OUT}/etl_report.txt", "w") as f:
     f.write("Outputs:\n")
     f.write(f"  - placement_clean.csv\n")
     f.write(f"  - rpc_edges_clean.csv\n")
+    f.write(f"  - mapping_audit.csv  (old service vs corrected service per slot)\n")
     f.write(f"  - latency.csv       ({latency_df.count()} rows)\n")
     f.write(f"  - cpu_usage.csv     ({cpu_out.count()} rows)\n")
     f.write(f"  - memory_usage.csv  ({mem_out.count()} rows)\n")
     f.write(f"  - network_io.csv    ({net_out.count()} rows)\n")
+    f.write("\nMapping note: service column now comes from compose_ms_rpc_map.csv\n")
+    f.write("(callee at row N = slot N). VM is looked up by service name from\n")
+    f.write("placement.csv. See mapping_audit.csv for old-vs-new comparison.\n")
 
 print("\n--- etl_report.txt ---")
 print(open(f"{OUT}/etl_report.txt").read())
