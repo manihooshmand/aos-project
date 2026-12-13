@@ -1,0 +1,43 @@
+# Compose for Experiment 2 (nginx distribution). Tuned for 2-core / 4GB.
+# Override files (scenarios/nginx/B*.yml) set cpus / cpuset / scale.
+# No profiles: run.sh starts services by name.
+services:
+  echo:
+    build: ./service
+    environment:
+      MODE: "echo"
+      PORT: "8080"
+      THREADS: "8"
+    mem_limit: 256m
+  nginx:
+    build: ./nginx
+    depends_on: [echo]
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+    scale: 1
+  loadgen:
+    build: ./loadgen
+    environment:
+      URL: "http://nginx/echo?id=%d"
+      DURATION: "30"
+      CONCURRENCY: "96"
+      WORKINGSET: "100000"
+      SCENARIO: "${SCENARIO:-B1}"
+    volumes:
+      - ./results:/out
+    depends_on: [nginx]
+  stats:
+    build: ./loadgen
+    entrypoint: ["python", "/collect_stats.py"]
+    environment:
+      INTERVAL: "5"
+      DURATION: "40"
+      SERVICES: "nginx,echo"
+      SCENARIO: "${SCENARIO:-B1}"
+    volumes:
+      - ./results:/out
+      - ./scripts/collect_stats.py:/collect_stats.py:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on: [nginx]

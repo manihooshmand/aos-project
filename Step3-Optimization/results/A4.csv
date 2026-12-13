@@ -1,0 +1,2 @@
+scenario,requests,errors,p50_ms,p95_ms,p99_ms,mean_ms,max_ms,throughput_rps,duration_s
+A4,21,31060,9.947,15.922,25.033,10.496,25.033,0.7,30.1

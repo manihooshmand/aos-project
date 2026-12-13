@@ -1,0 +1,75 @@
+# Compose for Experiment 1 (cache vs DB scaling). Tuned for 2-core / 4GB.
+# redis1..3 and mongo1..3 are independent instances (explicit sharding by id % n).
+# post connects to whichever hosts are in REDIS_HOSTS/MONGO_HOSTS (shell env).
+# No profiles: run.sh starts exactly the services it needs by name.
+services:
+  redis1:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory-policy", "allkeys-lru"]
+    mem_limit: 256m
+  redis2:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory-policy", "allkeys-lru"]
+    mem_limit: 256m
+  redis3:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory-policy", "allkeys-lru"]
+    mem_limit: 256m
+  mongo1:
+    image: mongo:6
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25", "--quiet"]
+    mem_limit: 512m
+  mongo2:
+    image: mongo:6
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25", "--quiet"]
+    mem_limit: 512m
+  mongo3:
+    image: mongo:6
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25", "--quiet"]
+    mem_limit: 512m
+  post:
+    build: ./service
+    environment:
+      MODE: "post"
+      PORT: "8080"
+      THREADS: "8"
+      REDIS_HOSTS: "${REDIS_HOSTS:-redis1}"
+      MONGO_HOSTS: "${MONGO_HOSTS:-mongo1}"
+    depends_on: [redis1, mongo1]
+    mem_limit: 256m
+  seed:
+    build: ./loadgen
+    entrypoint: ["python", "/seed.py"]
+    environment:
+      MONGO_HOSTS: "${MONGO_HOSTS:-mongo1}"
+      NUM_POSTS: "50000"
+      BODY_SIZE: "256"
+    volumes:
+      - ./seed/seed.py:/seed.py:ro
+    depends_on: [mongo1]
+  loadgen:
+    build: ./loadgen
+    environment:
+      URL: "http://post:8080/get?id=%d"
+      DURATION: "30"
+      CONCURRENCY: "64"
+      WORKINGSET: "50000"
+      SCENARIO: "${SCENARIO:-x}"
+    volumes:
+      - ./results:/out
+    depends_on: [post]
+  stats:
+    build: ./loadgen
+    entrypoint: ["python", "/collect_stats.py"]
+    environment:
+      INTERVAL: "5"
+      DURATION: "40"
+      SERVICES: "redis,mongo,post"
+      REDIS_HOSTS: "${REDIS_HOSTS:-redis1}"
+      MONGO_HOSTS: "${MONGO_HOSTS:-mongo1}"
+      SCENARIO: "${SCENARIO:-x}"
+    volumes:
+      - ./results:/out
+      - ./scripts/collect_stats.py:/collect_stats.py:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on: [post]

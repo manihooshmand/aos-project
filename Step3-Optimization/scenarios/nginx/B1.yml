@@ -1,0 +1,8 @@
+# B1: 1 nginx replica, cpus=1.5 (baseline — single container, full budget)
+services:
+  nginx:
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+    scale: 1

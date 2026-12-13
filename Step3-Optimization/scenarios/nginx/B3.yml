@@ -1,0 +1,8 @@
+# B3: 3 nginx replicas, cpus=0.5 each (more split)
+services:
+  nginx:
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+    scale: 3

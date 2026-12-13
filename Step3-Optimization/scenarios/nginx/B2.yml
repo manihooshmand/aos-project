@@ -1,0 +1,8 @@
+# B2: 2 nginx replicas, cpus=0.75 each (split the same total budget)
+services:
+  nginx:
+    deploy:
+      resources:
+        limits:
+          cpus: "0.75"
+    scale: 2

@@ -1,0 +1,9 @@
+# B5: 2 nginx replicas, cpus=0.75 each, pinned to cores 0-1 (vs B2 unpinned)
+services:
+  nginx:
+    deploy:
+      resources:
+        limits:
+          cpus: "0.75"
+    cpuset: "0-1"
+    scale: 2
