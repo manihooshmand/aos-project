@@ -124,32 +124,6 @@ window_id, scenario, service, container, metric, value
 
 ---
 
-## پس از اجرا
-
-```bash
-cd optimization
-zip -r results.zip results/
-```
-
-فایل `results.zip` را برگردانید تا نوتبوک تحلیل + ریپورت HTML از روی نتایج ساخته شود.
-
----
-
-## عیب‌یابی
-
-- **`cpuset` در B5 کار نکرد**: بعضی نسخه‌های `docker compose` از `cpuset:` پشتیبانی
-  نمی‌کنند. در این صورت B5 مثل B2 اجرا می‌شود — در نتایج مشخص است.
-- **RAM کم است**: پکیج برای ۴GB تنظیم شده (mongo cache 0.25GB، mem_limit 512m).
-  اگر باز هم کم است، `CONCURRENCY` را در `docker-compose.yml` به ۳۲ کاهش دهید.
-- **mongo کند pull می‌شود**: اولین بار mongo:6 حدود ۳۰۰MB است — یک‌بار، مشکلی نیست.
-- **پورت‌ها اشغال**: loadgen داخل شبکهٔ compose است، پورت بیرونی باز نمی‌شود.
-- **از اول شروع کنید**: `./run.sh clean`
-- **فقط یک سناریو**:
-  ```bash
-  REDIS_HOSTS=redis1,redis2 MONGO_HOSTS=mongo1 SCENARIO=A2 \
-    docker compose -f docker-compose.yml --profile redis2 --profile bench up
-  ```
-
 ---
 
 ## ساختار پوشه
@@ -177,13 +151,3 @@ optimization/
 │   └── B1..B5.yml             (override: cpus/cpuset/scale)
 └── results/                   (خروجی CSV — بعد از اجرا پر می‌شود)
 ```
-
-## تنظیمات منابع (۲ هسته / ۴ گیگ)
-
-- mongo: `wiredTigerCacheSizeGB=0.25`, `mem_limit=512m`
-- redis: `mem_limit=256m`, no persistence (in-memory فقط)
-- post/echo: `THREADS=8`, `mem_limit=256m`
-- loadgen: `CONCURRENCY=64` (آزمایش ۱) / `96` (آزمایش ۲), `DURATION=30s`
-- nginx: مجموع `cpus=1.5` (echo بقیه را می‌گیرد)
-
-اگه ماشین قوی‌تری دارید، می‌توانید این عددها را در فایل‌های compose بالا ببرید.
