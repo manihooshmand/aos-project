@@ -1,0 +1,144 @@
+{
+  "B": {
+    "scenarios": [
+      {
+        "scenario": "B1",
+        "label": "1\u00d71.5",
+        "nginx_n": 1,
+        "pinned": false,
+        "requests": 31726,
+        "errors": 0,
+        "p50_ms": 80.729,
+        "p95_ms": 234.042,
+        "p99_ms": 336.907,
+        "throughput_rps": 961.5
+      },
+      {
+        "scenario": "B2",
+        "label": "2\u00d70.75",
+        "nginx_n": 2,
+        "pinned": false,
+        "requests": 31618,
+        "errors": 0,
+        "p50_ms": 80.336,
+        "p95_ms": 234.023,
+        "p99_ms": 330.901,
+        "throughput_rps": 962.6
+      },
+      {
+        "scenario": "B3",
+        "label": "3\u00d70.50",
+        "nginx_n": 3,
+        "pinned": false,
+        "requests": 33444,
+        "errors": 0,
+        "p50_ms": 75.872,
+        "p95_ms": 223.587,
+        "p99_ms": 315.383,
+        "throughput_rps": 1008.1
+      },
+      {
+        "scenario": "B4",
+        "label": "4\u00d70.375",
+        "nginx_n": 4,
+        "pinned": false,
+        "requests": 34250,
+        "errors": 0,
+        "p50_ms": 75.323,
+        "p95_ms": 214.677,
+        "p99_ms": 303.559,
+        "throughput_rps": 1030.2
+      },
+      {
+        "scenario": "B5",
+        "label": "2\u00d70.75 (pinned)",
+        "nginx_n": 2,
+        "pinned": true,
+        "requests": 34504,
+        "errors": 0,
+        "p50_ms": 75.108,
+        "p95_ms": 213.449,
+        "p99_ms": 302.066,
+        "throughput_rps": 1040.1
+      }
+    ],
+    "best_p95": {
+      "scenario": "B5",
+      "value": 213.449
+    },
+    "best_p99": {
+      "scenario": "B5",
+      "value": 302.066
+    },
+    "best_throughput": {
+      "scenario": "B5",
+      "value": 1040.1
+    },
+    "b1_to_b5_p95_reduction_pct": 8.798848070004524,
+    "b1_to_b5_p99_reduction_pct": 10.34142953396635,
+    "b1_to_b5_rps_gain_pct": 8.174726989079554,
+    "b2_to_b5_p99_reduction_pct": 8.714086690581182
+  },
+  "A": {
+    "scenarios": [
+      {
+        "scenario": "A1",
+        "redis_n": 1,
+        "mongo_n": 1,
+        "requests": 11,
+        "errors": 31039,
+        "error_rate": 99.9645732689211,
+        "p50_ms": 9.313,
+        "p95_ms": 18.448,
+        "throughput_rps": 0.4
+      },
+      {
+        "scenario": "A2",
+        "redis_n": 2,
+        "mongo_n": 1,
+        "requests": 27,
+        "errors": 31222,
+        "error_rate": 99.91359723511152,
+        "p50_ms": 12.926,
+        "p95_ms": 22.909,
+        "throughput_rps": 0.9
+      },
+      {
+        "scenario": "A3",
+        "redis_n": 3,
+        "mongo_n": 1,
+        "requests": 13,
+        "errors": 31023,
+        "error_rate": 99.95811315891223,
+        "p50_ms": 9.865,
+        "p95_ms": 13.566,
+        "throughput_rps": 0.4
+      },
+      {
+        "scenario": "A4",
+        "redis_n": 1,
+        "mongo_n": 2,
+        "requests": 21,
+        "errors": 31060,
+        "error_rate": 99.93243460635115,
+        "p50_ms": 9.947,
+        "p95_ms": 15.922,
+        "throughput_rps": 0.7
+      },
+      {
+        "scenario": "A5",
+        "redis_n": 2,
+        "mongo_n": 2,
+        "requests": 42,
+        "errors": 30890,
+        "error_rate": 99.86421828527091,
+        "p50_ms": 16.622,
+        "p95_ms": 24.606,
+        "throughput_rps": 1.4
+      }
+    ],
+    "status": "FAILED \u2014 post service unreachable (99.9%+ connection errors)",
+    "max_successful_requests": 42,
+    "total_errors": 155234
+  }
+}
