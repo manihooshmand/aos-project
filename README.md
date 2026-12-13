@@ -6,8 +6,7 @@ This project focuses on analyzing system resource utilization and exploring opti
 
 ## Project Workflow
 
-   **Raw Inputs:** Collecting and organizing raw datasets.
-1. **Data Cleansing:** Preprocessing and cleaning the data.
+1. **Raw Inputs & Data Cleansing:** Preprocessing and cleaning the data.
 2. **Data Analysis:** Exploring resource utilization patterns and system behavior.
 3. **Optimization:** Investigating potential resource allocation and optimization strategies.
 4. **Reporting:** Presenting findings and analysis results.
